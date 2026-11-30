@@ -1,0 +1,19 @@
+Demo RouteOpt: Streamlit + programa en C++
+
+La app compila sola el programa en C++ (RouteOpt/src/main_demo.cpp) con g++ la primera vez que se abre.
+
+== Probar en la laptop ==
+  pip install -r requirements.txt
+  streamlit run app.py
+(necesita g++ con C++17)
+
+== Publicar con un link (Streamlit Community Cloud) ==
+1) En GitHub crea un repositorio nuevo (por ejemplo routeopt-demo) y sube TODO el contenido de esta carpeta,
+   de modo que app.py, requirements.txt, packages.txt, los CSV y la carpeta RouteOpt queden en la raiz del repo.
+2) Entra a https://share.streamlit.io e inicia sesion con GitHub.
+3) "Create app" > elige el repositorio, la rama main y el archivo principal app.py > "Deploy".
+4) Espera unos minutos (instala g++ por packages.txt). Te dan un link publico del tipo https://<nombre>.streamlit.app
+
+Prueba por terminal del programa en C++ (opcional):
+  g++ -std=c++17 -O2 -I RouteOpt/src RouteOpt/src/main_demo.cpp -o routeopt_demo
+  ./routeopt_demo hk u 10 101      (ALG: bb | hk | mst | nn   ESC: u | a   n   semilla)
