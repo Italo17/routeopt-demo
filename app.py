@@ -16,7 +16,7 @@ def compilar():
     if ruta and os.path.exists(ruta):
         return ruta
     salida = os.path.join(tempfile.gettempdir(), "routeopt_demo" + (".exe" if os.name == "nt" else ""))
-    src = os.path.join("RouteOpt", "src")
+    src = os.path.join("RouteOpt", "src") if os.path.exists(os.path.join("RouteOpt", "src")) else "."
     cxx = shutil.which("g++") or shutil.which("clang++")
     if cxx is None:
         return None
