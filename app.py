@@ -49,7 +49,7 @@ with tab1:
     n = c1.slider("Clientes (n)", 4, 22, 10)
     sem = c2.number_input("Semilla", 1, 9999, 101)
     esc = c3.selectbox("Distribución", ["uniforme", "agrupada"])
-    limite = c4.number_input("Límite B&B (s)", 1, 120, 20)
+    limite = c4.number_input("Límite B&B (s)", 1, 2000, 20)
     algs = st.multiselect("Algoritmos", list(NOMBRES.values()), default=["Held-Karp", "MST + DFS", "Nearest Neighbor"])
     inv = {v: k for k, v in NOMBRES.items()}
     if "Held-Karp" in algs and n >= 21:
